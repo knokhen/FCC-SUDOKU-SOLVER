@@ -14,7 +14,7 @@ class SudokuSolver {
   }
 
   checkRowPlacement(puzzleString, row, column, value) {
-    for (let i = 0 + column; i < 81; i += 9) {
+    for (let i = column; i < 81; i += 9) {
       let char = puzzleString[i];
       if (char !== "." && +char === value) {
         return false;
@@ -23,7 +23,15 @@ class SudokuSolver {
     return true;
   }
 
-  checkColPlacement(puzzleString, row, column, value) {}
+  checkColPlacement(puzzleString, row, column, value) {
+    for (let i = row * 9; i < row * 9 + 9; i++) {
+      let char = puzzleString[i];
+      if (char !== "." && +char === value) {
+        return false;
+      }
+    }
+    return true;
+  }
 
   checkRegionPlacement(puzzleString, row, column, value) {}
 
@@ -33,4 +41,4 @@ class SudokuSolver {
 module.exports = SudokuSolver;
 
 let test = new SudokuSolver();
-console.log(test.checkRowPlacement(puzzlesAndSolutions[0][0], 1, 5, 2));
+console.log(test.checkColPlacement(puzzlesAndSolutions[0][0], 1, 5, 8));
