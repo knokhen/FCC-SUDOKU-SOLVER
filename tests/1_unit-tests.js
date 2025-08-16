@@ -40,4 +40,16 @@ suite("Unit Tests", () => {
     );
     done();
   });
+  test("Logic handles a valid region (3x3 grid) placement", (done) => {
+    assert.isTrue(
+      solver.checkRegionPlacement(puzzlesAndSolutions[0][0], 1, 1, 4),
+    );
+    done();
+  });
+  test("Logic handles an invalid region (3x3 grid) placement", (done) => {
+    assert.isNotTrue(
+      solver.checkRegionPlacement(puzzlesAndSolutions[0][0], 1, 1, 6),
+    );
+    done();
+  });
 });
