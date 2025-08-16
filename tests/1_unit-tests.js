@@ -1,9 +1,23 @@
-const chai = require('chai');
+const chai = require("chai");
 const assert = chai.assert;
 
-const Solver = require('../controllers/sudoku-solver.js');
-let solver;
+const Solver = require("../controllers/sudoku-solver.js");
+const { puzzlesAndSolutions } = require("../controllers/puzzle-strings.js");
+let solver = new Solver();
 
-suite('Unit Tests', () => {
-
+suite("Unit Tests", () => {
+  test("Logic handles a valid puzzle string of 81 characters", (done) => {
+    assert.isTrue(solver.validate(puzzlesAndSolutions[0][0]).length);
+    done();
+  });
+  test("Logic handles a puzzle string with invalid characters (not 1-9 or .)", (done) => {
+    assert.isNotTrue(
+      solver.validate(puzzlesAndSolutions[0][0] + "a").validChar,
+    );
+    done();
+  });
+  test("Logic handles a puzzle string that is not 81 characters in length", (done) => {
+    assert.isNotTrue(solver.validate(puzzlesAndSolutions[0][0] + "a").length);
+    done();
+  });
 });
