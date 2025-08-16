@@ -17,7 +17,17 @@ suite("Unit Tests", () => {
     done();
   });
   test("Logic handles a puzzle string that is not 81 characters in length", (done) => {
-    assert.isNotTrue(solver.validate(puzzlesAndSolutions[0][0] + "a").length);
+    assert.isNotTrue(solver.validate(puzzlesAndSolutions[0][0] + "5").length);
+    done();
+  });
+  test("Logic handles a valid row placement", (done) => {
+    assert.isTrue(solver.checkRowPlacement(puzzlesAndSolutions[0][0], 1, 5, 9));
+    done();
+  });
+  test("Logic handles an invalid row placement", (done) => {
+    assert.isNotTrue(
+      solver.checkRowPlacement(puzzlesAndSolutions[0][0], 1, 5, 2),
+    );
     done();
   });
 });

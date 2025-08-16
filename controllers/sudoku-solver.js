@@ -16,8 +16,11 @@ class SudokuSolver {
   checkRowPlacement(puzzleString, row, column, value) {
     for (let i = 0 + column; i < 81; i += 9) {
       let char = puzzleString[i];
-      console.log(char);
+      if (char !== "." && +char === value) {
+        return false;
+      }
     }
+    return true;
   }
 
   checkColPlacement(puzzleString, row, column, value) {}
@@ -30,9 +33,4 @@ class SudokuSolver {
 module.exports = SudokuSolver;
 
 let test = new SudokuSolver();
-test.checkRowPlacement(
-  puzzlesAndSolutions[0][0],
-  1,
-  5,
-  puzzlesAndSolutions[0][0][1 * 9 + 5],
-);
+console.log(test.checkRowPlacement(puzzlesAndSolutions[0][0], 1, 5, 2));
