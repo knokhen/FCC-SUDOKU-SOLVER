@@ -52,4 +52,21 @@ suite("Unit Tests", () => {
     );
     done();
   });
+  test("Valid puzzle strings pass the solver", (done) => {
+    assert.isNotObject(solver.solve(puzzlesAndSolutions[0][0]));
+    done();
+  });
+  test("Invalid puzzle strings fail the solver", (done) => {
+    let test = solver.solve(puzzlesAndSolutions[0][0] + "a");
+    assert.isObject(test);
+    assert.deepEqual(test, { length: false, validChar: false });
+    done();
+  });
+  test("Solver returns the expected solution for an incomplete puzzle", (done) => {
+    assert.equal(
+      solver.solve(puzzlesAndSolutions[0][0]),
+      puzzlesAndSolutions[0][1],
+    );
+    done();
+  });
 });

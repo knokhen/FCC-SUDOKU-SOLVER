@@ -49,10 +49,40 @@ class SudokuSolver {
     return true;
   }
 
-  solve(puzzleString) {}
+  solve(puzzleString) {
+    const { length, validChar } = this.validate(puzzleString);
+    if (!length || !validChar) {
+      return { length, validChar };
+    }
+    const indexOfFirstEmpty = puzzleString.indexOf(".");
+    if (indexOfFirstEmpty === -1) {
+      return true;
+    }
+    const rowOfFirstEmpty = Math.floor(indexOfFirstEmpty / 9);
+    const colOfFirstEmpty = indexOfFirstEmpty % 9;
+    for (let i = 1; i < 10; i++) {
+      const args = [puzzleString, rowOfFirstEmpty, colOfFirstEmpty, i];
+      if (
+        this.checkColPlacement(...args) &&
+        this.checkRowPlacement(...args) &&
+        this.checkRegionPlacement(...args)
+      ) {
+        puzzleString = puzzleString.split("");
+        puzzleString[indexOfFirstEmpty] = `${i}`;
+        puzzleString = puzzleString.join("");
+        let next = this.solve(puzzleString);
+        if (next === true) {
+          return puzzleString;
+        }
+        if (typeof next === "string") {
+          return next;
+        }
+        if (next === false) {
+          return false;
+        }
+      }
+    }
+  }
 }
 
 module.exports = SudokuSolver;
-
-let test = new SudokuSolver();
-// console.log(test.checkColPlacement(puzzlesAndSolutions[0][0], 1, 5, 8));
