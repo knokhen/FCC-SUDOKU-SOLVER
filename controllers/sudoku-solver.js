@@ -77,9 +77,9 @@ class SudokuSolver {
         if (typeof next === "string") {
           return next;
         }
-        if (next === false) {
-          return false;
-        }
+      }
+      if (i === 9) {
+        return false;
       }
     }
   }
