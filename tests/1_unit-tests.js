@@ -31,7 +31,7 @@ suite("Unit Tests", () => {
     done();
   });
   test("Logic handles a valid column placement", (done) => {
-    assert.isTrue(solver.checkColPlacement(puzzlesAndSolutions[0][0], 1, 5, 8));
+    assert.isTrue(solver.checkColPlacement(puzzlesAndSolutions[0][0], 1, 5, 5));
     done();
   });
   test("Logic handles an invalid column placement", (done) => {

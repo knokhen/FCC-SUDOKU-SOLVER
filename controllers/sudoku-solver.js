@@ -14,9 +14,9 @@ class SudokuSolver {
   }
 
   checkRowPlacement(puzzleString, row, column, value) {
-    for (let i = column; i < 81; i += 9) {
+    for (let i = row * 9; i < row * 9 + 9; i++) {
       let char = puzzleString[i];
-      if (char !== "." && +char === value) {
+      if (char !== "." && +char === value && i !== row * 9 + column) {
         return false;
       }
     }
@@ -24,9 +24,10 @@ class SudokuSolver {
   }
 
   checkColPlacement(puzzleString, row, column, value) {
-    for (let i = row * 9; i < row * 9 + 9; i++) {
+    let index = row * 9 + column;
+    for (let i = column; i < 81; i += 9) {
       let char = puzzleString[i];
-      if (char !== "." && +char === value) {
+      if (char !== "." && +char === value && i !== index) {
         return false;
       }
     }
@@ -41,7 +42,7 @@ class SudokuSolver {
     for (let i = startIndex; i < startIndex + 19; i += 9) {
       for (let j = i; j < i + 3; j++) {
         let char = puzzleString[j];
-        if (char !== "." && +char === value) {
+        if (char !== "." && +char === value && j !== row * 9 + column) {
           return false;
         }
       }
